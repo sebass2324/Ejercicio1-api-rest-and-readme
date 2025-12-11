@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pruebas API REST</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        pre { background: #f0f0f0; padding: 15px; }
+        input { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>Pruebas de API REST (GET, POST, PUT, DELETE)</h2>
+
+    <h3>GET - Listar usuarios</h3>
+    <button onclick="getUsers()">Ver usuarios</button>
+
+    <h3>POST - Crear usuario</h3>
+    <input id="nombrePost" placeholder="Nombre">
+    <input id="contactoPost" placeholder="Contacto">
+    <button onclick="crearUsuario()">Crear</button>
+
+    <h3>PUT - Actualizar usuario</h3>
+    <input id="idPut" placeholder="ID a actualizar">
+    <input id="nombrePut" placeholder="Nuevo nombre">
+    <input id="contactoPut" placeholder="Nuevo contacto">
+    <button onclick="actualizarUsuario()">Actualizar</button>
+
+    <h3>DELETE - Eliminar usuario</h3>
+    <input id="idDelete" placeholder="ID a eliminar">
+    <button onclick="eliminarUsuario()">Eliminar</button>
+
+    <h3>Respuesta:</h3>
+    <pre id="respuesta"></pre>
+
+<script>
+    const API = "http://localhost/PWEB_S11_CASADIEGO_DAVID/Ejercicio1_Investigacion/Codigo/api.php";
+
+    function mostrar(data) {
+        document.getElementById("respuesta").textContent = JSON.stringify(data, null, 2);
+    }
+
+    // GET
+    function getUsers() {
+        fetch(API)
+            .then(res => res.json())
+            .then(data => mostrar(data));
+    }
+
+    // POST
+    function crearUsuario() {
+        const datos = {
+            nombres: document.getElementById("nombrePost").value,
+            contacto: document.getElementById("contactoPost").value
+        };
+
+        fetch(API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(data => mostrar(data));
+    }
+
+    // PUT
+    function actualizarUsuario() {
+        const id = document.getElementById("idPut").value;
+
+        const datos = {
+            nombres: document.getElementById("nombrePut").value,
+            contacto: document.getElementById("contactoPut").value
+        };
+
+        fetch(API + "?id=" + id, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(data => mostrar(data));
+    }
+
+    // DELETE
+    function eliminarUsuario() {
+        const id = document.getElementById("idDelete").value;
+
+        fetch(API + "?id=" + id, {
+            method: "DELETE"
+        })
+        .then(res => res.json())
+        .then(data => mostrar(data));
+    }
+</script>
+
+</body>
+</html>
